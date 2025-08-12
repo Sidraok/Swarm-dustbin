@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Swarm-Enabled Autonomous Waste Bin System for India</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .flow-line::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            height: 2rem;
+            border-left: 2px dashed #58508d;
+        }
+        .flow-arrow::after {
+            content: '▼';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -1.75rem;
+            color: #58508d;
+            font-size: 1.5rem;
+        }
+         .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -0.875rem;
+            top: 0;
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 50%;
+            background-color: #ff6361;
+            border: 4px solid #f0f4f8;
+            z-index: 10;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #d1d5db;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    
+    <header class="bg-[#003f5c] text-white text-center py-12 px-4">
+        <h1 class="text-4xl md:text-6xl font-black tracking-tight mb-4">The Rise of the Swarm</h1>
+        <p class="text-xl md:text-2xl font-light max-w-4xl mx-auto">A new paradigm for waste management in India's bustling cities, where autonomous bins coordinate to keep our streets clean.</p>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <section id="anatomy" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#003f5c]">Anatomy of an Autonomous Bin</h2>
+            <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-10">Each bin is an intelligent agent, a fusion of processing power, mobility, and environmental awareness. The selection of core components involves critical trade-offs between cost, power, and capability.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">Microcontroller Showdown: The Brains</h3>
+                    <p class="text-gray-600 text-center mb-4">The choice of microcontroller dictates the bin's software environment and real-time performance. This comparison highlights the key differences between a full-featured Single-Board Computer and a low-power Microcontroller.</p>
+                    <div class="chart-container">
+                        <canvas id="microcontrollerChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">Sensing Suite: State Awareness</h3>
+                    <p class="text-gray-600 text-center mb-6">To know when it's full, each bin relies on a primary sensor. The choice impacts cost, complexity, and the type of data gathered.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4 p-4 bg-blue-50 rounded-lg">
+                            <div class="text-3xl">📏</div>
+                            <div>
+                                <h4 class="font-bold text-lg">Ultrasonic Sensor</h4>
+                                <p class="text-gray-700">A cost-effective method to measure the distance to the top of the waste pile. Triggers when the distance falls below a set threshold.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 p-4 bg-purple-50 rounded-lg">
+                            <div class="text-3xl">⚖️</div>
+                            <div>
+                                <h4 class="font-bold text-lg">Load Cell</h4>
+                                <p class="text-gray-700">Provides a direct measurement of the waste's weight. More complex but potentially more relevant for dense materials.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="coordination" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#003f5c]">The Swarm Brain: Decentralized Coordination</h2>
+            <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-10">Complex global behavior emerges from simple, local rules. Bins communicate and coordinate without a central server, deciding who does what and when through decentralized algorithms.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+                <div class="bg-white rounded-lg shadow-lg p-6 lg:col-span-3">
+                    <h3 class="text-xl font-bold text-center mb-4">Dynamic Task Allocation Methods</h3>
+                     <p class="text-gray-600 text-center mb-4">When a bin is full, a "task" is created. The swarm uses a decentralized method to decide which bins will form a convoy. The choice of algorithm reflects a trade-off between speed, efficiency, and complexity.</p>
+                    <div class="chart-container h-[450px] md:h-[500px] max-h-[500px]">
+                        <canvas id="taskAllocationChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 lg:col-span-2">
+                    <h3 class="text-xl font-bold text-center mb-4">The Convoy Formation Process</h3>
+                    <p class="text-gray-600 text-center mb-6">This flowchart illustrates a typical auction-based process where bins self-organize into a convoy for efficient transport.</p>
+                    <div class="flex flex-col items-center space-y-8 mt-4">
+                        <div class="relative w-full text-center bg-[#58508d] text-white p-4 rounded-lg shadow-md flow-line">
+                            <h4 class="font-bold">1. Bin Becomes Full</h4>
+                            <p class="text-sm">Fill-level sensor crosses threshold.</p>
+                        </div>
+                        <div class="relative w-full text-center bg-[#bc5090] text-white p-4 rounded-lg shadow-md flow-line">
+                            <h4 class="font-bold">2. Broadcasts Task Request</h4>
+                            <p class="text-sm">"Auction" begins via ESP-NOW.</p>
+                        </div>
+                        <div class="relative w-full text-center bg-[#ff6361] text-white p-4 rounded-lg shadow-md flow-line">
+                            <h4 class="font-bold">3. Nearby Bins Submit "Bids"</h4>
+                            <p class="text-sm">Bids based on proximity, battery, etc.</p>
+                        </div>
+                        <div class="relative w-full text-center bg-[#ffa600] text-black p-4 rounded-lg shadow-md flow-arrow">
+                            <h4 class="font-bold">4. Convoy Forms</h4>
+                            <p class="text-sm">Winning bidders join the leader.</p>
+                        </div>
+                        <div class="relative w-full text-center bg-[#003f5c] text-white p-4 rounded-lg shadow-md">
+                            <h4 class="font-bold">5. Travel to Disposal Site</h4>
+                            <p class="text-sm">Group navigates as a single unit.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="navigation" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#003f5c]">Navigating the Indian Context</h2>
+            <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-10">Moving safely in India's dynamic urban environments is the greatest challenge. This requires a blend of proactive planning for known routes and reactive control for unpredictable traffic and obstacles.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">Two-Tiered Navigation Architecture</h3>
+                    <p class="text-gray-600 text-center mb-6">A hybrid approach combines long-range planning with immediate obstacle avoidance for robust navigation on Indian roads.</p>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-[#ff6361] pl-4">
+                            <h4 class="font-bold text-lg">Global Path Planning (Proactive)</h4>
+                            <p class="text-gray-700">Uses GPS and digital maps (e.g., OpenStreetMap) with A* or Dijkstra's algorithm to compute the optimal long-range route to the disposal site.</p>
+                        </div>
+                        <div class="border-l-4 border-[#58508d] pl-4">
+                            <h4 class="font-bold text-lg">Local Obstacle Avoidance (Reactive)</h4>
+                            <p class="text-gray-700">Uses ultrasonic sensors to detect and react to immediate, unforeseen obstacles like pedestrians, street vendors, or stray animals, overriding the global plan to stop or turn.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">Key Safety Standard Requirements</h3>
+                    <p class="text-gray-600 text-center mb-6">Public deployment demands adherence to a framework of industrial and emerging public robot safety standards.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><span class="text-xl mr-3 text-[#ff6361]">🛡️</span> <strong>360° Presence-Sensing:</strong> Must see in all directions to avoid collisions.</li>
+                        <li class="flex items-center"><span class="text-xl mr-3 text-[#ff6361]">🚦</span> <strong>Clear Status Indicators:</strong> Must use lights/sounds to signal intent (moving, turning).</li>
+                        <li class="flex items-center"><span class="text-xl mr-3 text-[#ff6361]">🤝</span> <strong>Socially-Aware Navigation:</strong> Must yield to pedestrians and respect personal space.</li>
+                        <li class="flex items-center"><span class="text-xl mr-3 text-[#ff6361]">🚨</span> <strong>Emergency Stop:</strong> Must have a safety-rated, reliable emergency stop function.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="roadmap" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#003f5c]">Development Roadmap & Timeline</h2>
+            <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-10">A phased, iterative approach is essential to manage complexity and risk, moving from a single agent to a small, coordinated swarm in a public pilot.</p>
+            <div class="relative pl-8 py-4">
+                <div class="timeline-line"></div>
+                <div class="space-y-12">
+                    <div class="relative timeline-item">
+                        <h4 class="font-bold text-xl text-[#bc5090]">Phase 1: The Single Agent</h4>
+                        <p class="text-gray-700 mt-2">Build and validate one bin. Goal: Achieve reliable point-to-point navigation and obstacle avoidance in a controlled outdoor setting.</p>
+                    </div>
+                    <div class="relative timeline-item">
+                        <h4 class="font-bold text-xl text-[#bc5090]">Phase 2: The Pair</h4>
+                        <p class="text-gray-700 mt-2">Introduce a second bin. Goal: Establish bin-to-bin communication and implement a basic two-robot leader-follower formation.</p>
+                    </div>
+                    <div class="relative timeline-item">
+                        <h4 class="font-bold text-xl text-[#bc5090]">Phase 3: The Small Swarm</h4>
+                        <p class="text-gray-700 mt-2">Expand to 3-5 bins. Goal: Implement and test decentralized task allocation (e.g., auction) and full convoy logic.</p>
+                    </div>
+                    <div class="relative timeline-item">
+                        <h4 class="font-bold text-xl text-[#bc5090]">Phase 4: The Public Pilot</h4>
+                        <p class="text-gray-700 mt-2">Deploy a small, heavily monitored swarm in a limited public area (e.g., a university campus or tech park). Goal: Gather real-world data on performance, challenges, and public acceptance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="feasibility" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#003f5c]">Financial Feasibility & The Indian Market</h2>
+            <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-10">The economic case for autonomous waste collection is particularly compelling in India, driven by national initiatives like the Swachh Bharat Mission 2.0, a push for EV adoption, and the potential for significant operational savings.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">Operational Cost Comparison (Illustrative)</h3>
+                    <p class="text-gray-600 text-center mb-4">This chart illustrates the potential shift in annual operational costs per zone, moving from a labor and fuel-intensive model to a technology-driven one. The swarm model drastically reduces the two largest traditional expenses.</p>
+                    <div class="chart-container">
+                        <canvas id="costComparisonChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">Minimum Swarm Prototype Cost (3 Bins)</h3>
+                    <p class="text-gray-600 text-center mb-4">This shows the estimated cost for a single unit and the total for a minimum viable 3-bin swarm, using components sourced in India. Bulk purchasing would reduce these costs.</p>
+                     <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Component (Per Unit)</th>
+                                    <th scope="col" class="px-6 py-3 text-right">Cost (INR)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white border-b"><td class="px-6 py-4 font-medium text-gray-900">4WD Robot Chassis Kit</td><td class="px-6 py-4 text-right">₹1,200</td></tr>
+                                <tr class="bg-white border-b"><td class="px-6 py-4 font-medium text-gray-900">L298N Motor Driver</td><td class="px-6 py-4 text-right">₹100</td></tr>
+                                <tr class="bg-white border-b"><td class="px-6 py-4 font-medium text-gray-900">ESP32 Microcontroller</td><td class="px-6 py-4 text-right">₹400</td></tr>
+                                <tr class="bg-white border-b"><td class="px-6 py-4 font-medium text-gray-900">GPS Module (NEO-6M)</td><td class="px-6 py-4 text-right">₹350</td></tr>
+                                <tr class="bg-white border-b"><td class="px-6 py-4 font-medium text-gray-900">Ultrasonic Sensor (HC-SR04)</td><td class="px-6 py-4 text-right">₹50</td></tr>
+                                <tr class="bg-white border-b"><td class="px-6 py-4 font-medium text-gray-900">IMU (MPU-6050)</td><td class="px-6 py-4 text-right">₹100</td></tr>
+                                <tr class="bg-white border-b"><td class="px-6 py-4 font-medium text-gray-900">12V Li-ion Battery Pack (5000mAh)</td><td class="px-6 py-4 text-right">₹1,200</td></tr>
+                                <tr class="bg-white border-b"><td class="px-6 py-4 font-medium text-gray-900">Wires, Connectors, etc.</td><td class="px-6 py-4 text-right">₹500</td></tr>
+                            </tbody>
+                            <tfoot>
+                                <tr class="font-semibold text-gray-900 bg-gray-100">
+                                    <th scope="row" class="px-6 py-3 text-base">Cost Per Unit</th>
+                                    <td class="px-6 py-3 text-right">~ ₹3,900</td>
+                                </tr>
+                                <tr class="font-bold text-gray-900 bg-gray-200 text-lg">
+                                    <th scope="row" class="px-6 py-4 text-base">Total for 3-Bin Swarm</th>
+                                    <td class="px-6 py-4 text-right">~ ₹11,700</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#003f5c] text-white text-center py-8 px-4 mt-16">
+        <p class="font-semibold">A Glimpse into the Future of India's Smart Cities</p>
+    </footer>
+    
+    <script>
+        const brilliantBlues = {
+            darkBlue: '#003f5c',
+            purple: '#58508d',
+            magenta: '#bc5090',
+            coral: '#ff6361',
+            orange: '#ffa600',
+        };
+
+        function wrapLabel(str, maxWidth) {
+            if (str.length <= maxWidth) {
+                return str;
+            }
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + word).length > maxWidth && currentLine.length > 0) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine += (currentLine ? ' ' : '') + word;
+                }
+            }
+            if (currentLine) {
+                lines.push(currentLine);
+            }
+            return lines;
+        }
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        const sharedTooltipOptions = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            }
+        };
+
+        const microcontrollerCtx = document.getElementById('microcontrollerChart').getContext('2d');
+        new Chart(microcontrollerCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Low Power', 'Real-Time Capability', 'Low Cost', 'Processing Power', 'Ease of Prototyping'],
+                datasets: [{
+                    label: 'ESP32',
+                    data: [9, 9, 10, 5, 7],
+                    backgroundColor: 'rgba(255, 99, 97, 0.2)',
+                    borderColor: brilliantBlues.coral,
+                    pointBackgroundColor: brilliantBlues.coral,
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: brilliantBlues.coral
+                }, {
+                    label: 'Raspberry Pi Zero W',
+                    data: [4, 3, 7, 8, 10],
+                    backgroundColor: 'rgba(88, 80, 141, 0.2)',
+                    borderColor: brilliantBlues.purple,
+                    pointBackgroundColor: brilliantBlues.purple,
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: brilliantBlues.purple
+                }]
+            },
+            options: {
+                ...sharedTooltipOptions,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
+                        grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                        pointLabels: { font: { size: 12 } },
+                        suggestedMin: 0,
+                        suggestedMax: 10,
+                        ticks: {
+                            backdropColor: 'rgba(0,0,0,0)',
+                            stepSize: 2
+                        }
+                    }
+                },
+                plugins: {
+                    ...sharedTooltipOptions.plugins,
+                    legend: {
+                        position: 'top',
+                    },
+                }
+            }
+        });
+
+        const taskAllocationCtx = document.getElementById('taskAllocationChart').getContext('2d');
+        const rawLabels = ['Auction-Based Methods', 'Max-Sum Algorithm', 'Consensus-Based Methods'];
+        const processedLabels = rawLabels.map(label => wrapLabel(label, 16));
+        new Chart(taskAllocationCtx, {
+            type: 'bar',
+            data: {
+                labels: processedLabels,
+                datasets: [
+                    {
+                        label: 'Communication Overhead',
+                        data: [3, 7, 9],
+                        backgroundColor: brilliantBlues.purple,
+                        borderColor: brilliantBlues.purple,
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Computational Cost',
+                        data: [2, 6, 5],
+                        backgroundColor: brilliantBlues.magenta,
+                        borderColor: brilliantBlues.magenta,
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Robustness to Failure',
+                        data: [9, 6, 7],
+                        backgroundColor: brilliantBlues.coral,
+                        borderColor: brilliantBlues.coral,
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                ...sharedTooltipOptions,
+                indexAxis: 'y',
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        stacked: false,
+                        beginAtZero: true,
+                        suggestedMax: 10,
+                        grid: {
+                            display: false
+                        }
+                    },
+                    y: {
+                        stacked: false,
+                         grid: {
+                            display: false
+                        }
+                    }
+                },
+                plugins: {
+                    ...sharedTooltipOptions.plugins,
+                    legend: {
+                        position: 'bottom',
+                    },
+                }
+            }
+        });
+
+        const costComparisonCtx = document.getElementById('costComparisonChart').getContext('2d');
+        new Chart(costComparisonCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Traditional Model (Diesel)', 'Swarm Model (Electric)'],
+                datasets: [
+                    {
+                        label: 'Labor',
+                        data: [55, 0],
+                        backgroundColor: brilliantBlues.purple,
+                    },
+                    {
+                        label: 'Fuel/Energy',
+                        data: [30, 5],
+                        backgroundColor: brilliantBlues.magenta,
+                    },
+                    {
+                        label: 'Maintenance',
+                        data: [15, 10],
+                        backgroundColor: brilliantBlues.coral,
+                    },
+                    {
+                        label: 'Technology Upkeep',
+                        data: [0, 20],
+                        backgroundColor: brilliantBlues.orange,
+                    }
+                ]
+            },
+            options: {
+                ...sharedTooltipOptions,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        stacked: true,
+                        grid: { display: false }
+                    },
+                    y: {
+                        stacked: true,
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Relative Annual Cost (%)'
+                        }
+                    }
+                },
+                plugins: {
+                    ...sharedTooltipOptions.plugins,
+                    legend: {
+                        position: 'bottom',
+                    },
+                }
+            }
+        });
+    </script>
+</body>
+</html>
